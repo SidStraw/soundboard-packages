@@ -1,0 +1,105 @@
+/* Soundboard Widget Styles */
+
+.soundboard-widget-container {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Floating Button */
+.soundboard-widget-button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 9998;
+  user-select: none;
+}
+
+.soundboard-widget-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.soundboard-widget-button:active {
+  transform: scale(0.95);
+}
+
+.soundboard-widget-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Floating Panel */
+.soundboard-widget-panel {
+  position: fixed;
+  z-index: 9999;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.soundboard-widget-iframe {
+  width: 400px;
+  height: 600px;
+  border: none;
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .soundboard-widget-iframe {
+    width: calc(100vw - 40px);
+    height: calc(100vh - 100px);
+    max-width: 400px;
+    max-height: 600px;
+  }
+
+  .soundboard-widget-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .soundboard-widget-button svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .soundboard-widget-button {
+    border: 2px solid currentColor;
+  }
+
+  .soundboard-widget-panel {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .soundboard-widget-button,
+  .soundboard-widget-panel {
+    transition: none;
+    animation: none;
+  }
+}
