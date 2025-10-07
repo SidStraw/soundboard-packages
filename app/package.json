@@ -4,8 +4,8 @@
   "private": true,
   "description": "Sid Soundboard Playground",
   "scripts": {
-    "build:packages": "pnpm --filter \"./packages/*\" build",
-    "dev": "pnpm build:packages && npx serve . -p 3000",
+    "build:packages": "cd .. && pnpm --filter \"./packages/*\" build",
+    "dev": "pnpm build:packages && npx serve ../packages/iframe-web/dist -p 5173 & npx serve . -p 3000",
     "start": "npx serve . -p 3000"
   }
 }

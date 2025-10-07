@@ -15,138 +15,174 @@
             font-family: system-ui, -apple-system, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             padding: 20px;
         }
 
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #666;
+        .header {
+            text-align: center;
+            color: white;
             margin-bottom: 30px;
         }
 
-        .config {
-            background: #f5f5f5;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
-        .config h2 {
-            font-size: 16px;
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .controls h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
             color: #333;
+        }
+
+        .control-group {
             margin-bottom: 15px;
         }
 
-        .config-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .config-item:last-child {
-            border-bottom: none;
-        }
-
-        .config-item label {
-            color: #666;
+        .control-group label {
+            display: block;
+            font-size: 14px;
             font-weight: 500;
+            color: #666;
+            margin-bottom: 5px;
         }
 
-        .config-item span {
-            color: #333;
+        .control-group input,
+        .control-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
             font-family: monospace;
         }
 
-        .info {
-            padding: 15px;
-            background: #e3f2fd;
-            border-left: 4px solid #2196f3;
-            border-radius: 4px;
-            color: #1976d2;
+        .control-group button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
             font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
         }
 
-        .widgets {
-            margin-top: 30px;
+        .control-group button:hover {
+            background: #5568d3;
         }
 
-        .widget-demo {
-            border: 2px dashed #ddd;
-            padding: 20px;
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .preset-buttons button {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .iframe-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: calc(100vh - 400px);
+            min-height: 500px;
+        }
+
+        #soundboard-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .info-banner {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
             border-radius: 8px;
-            text-align: center;
-            color: #999;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-banner p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-banner strong {
+            color: #667eea;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎵 Sid Soundboard</h1>
-        <p class="subtitle">Playground Environment</p>
+    <div class="header">
+        <h1>🎵 Sid Soundboard Playground</h1>
+        <p>動態配置測試環境</p>
+    </div>
 
-        <div class="config">
-            <h2>Environment Configuration</h2>
-            <div class="config-item">
-                <label>Environment:</label>
-                <span id="env-mode">development</span>
-            </div>
-            <div class="config-item">
-                <label>API Endpoint:</label>
-                <span id="api-endpoint">-</span>
-            </div>
-            <div class="config-item">
-                <label>Theme:</label>
-                <span id="theme">default</span>
-            </div>
+    <div class="info-banner">
+        <p>
+            <strong>📌 使用說明：</strong>
+            這個 playground 可以透過下方控制面板動態調整 iframe-web 的配置。
+            你可以修改標題、主題色彩，或選擇預設配置來測試不同的呈現效果。
+        </p>
+    </div>
+
+    <div class="controls">
+        <h2>⚙️ 動態配置控制</h2>
+
+        <div class="control-group">
+            <label>音效板標題</label>
+            <input type="text" id="title-input" value="互動式語音按鈕" placeholder="輸入標題">
         </div>
 
-        <div class="info">
-            💡 This is a playground for testing iframe-web and widget packages.
-            Configure different environments using environment variables.
+        <div class="control-group">
+            <label>主題色彩 (HSL 格式: H S% L%)</label>
+            <input type="text" id="primary-input" value="221.2 83.2% 53.3%" placeholder="例: 221.2 83.2% 53.3%">
         </div>
 
-        <div class="widgets">
-            <div class="widget-demo">
-                Widget components will be loaded here
+        <div class="control-group">
+            <label>配置 URL (可選)</label>
+            <input type="text" id="config-url-input" placeholder="例: /mock/list.json 或留空使用預設">
+        </div>
+
+        <div class="control-group">
+            <button onclick="updateConfig()">🚀 套用配置</button>
+        </div>
+
+        <div class="control-group">
+            <label>快速預設配置</label>
+            <div class="preset-buttons">
+                <button onclick="loadPreset('default')">預設藍色</button>
+                <button onclick="loadPreset('green')">綠色主題</button>
+                <button onclick="loadPreset('purple')">紫色主題</button>
+                <button onclick="loadPreset('dark')">暗色主題</button>
             </div>
         </div>
     </div>
 
-    <script type="module">
-        // 模拟环境变量配置
-        // 在实际部署时，可以通过构建脚本或服务器配置注入这些变量
-        const config = {
-            ENV_MODE: 'development',
-            API_ENDPOINT: window.location.hostname === 'localhost'
-                ? 'http://localhost:5000'
-                : 'https://api.example.com',
-            THEME: 'default'
-        };
+    <div class="iframe-container">
+        <iframe id="soundboard-iframe" src="http://localhost:5173/index.html"></iframe>
+    </div>
 
-        // 更新配置显示
-        document.getElementById('env-mode').textContent = config.ENV_MODE;
-        document.getElementById('api-endpoint').textContent = config.API_ENDPOINT;
-        document.getElementById('theme').textContent = config.THEME;
-
-        // 这里可以动态加载 widget 或 iframe-web 组件
-        console.log('Playground initialized with config:', config);
-    </script>
+    <script type="module" src="./config.js"></script>
 </body>
 </html>
