@@ -1,0 +1,22 @@
+{
+  "name": "sid-soundboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sid Soundboard Monorepo",
+  "scripts": {
+    "dev": "pnpm --filter \"./packages/*\" dev",
+    "build": "pnpm --filter \"./packages/*\" build",
+    "app:dev": "pnpm --filter app dev",
+    "clean": "pnpm -r exec rm -rf node_modules dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "",
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

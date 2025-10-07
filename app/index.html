@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sid Soundboard - Playground</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .config {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .config h2 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .config-item:last-child {
+            border-bottom: none;
+        }
+
+        .config-item label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .config-item span {
+            color: #333;
+            font-family: monospace;
+        }
+
+        .info {
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            border-radius: 4px;
+            color: #1976d2;
+            font-size: 14px;
+        }
+
+        .widgets {
+            margin-top: 30px;
+        }
+
+        .widget-demo {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Sid Soundboard</h1>
+        <p class="subtitle">Playground Environment</p>
+
+        <div class="config">
+            <h2>Environment Configuration</h2>
+            <div class="config-item">
+                <label>Environment:</label>
+                <span id="env-mode">development</span>
+            </div>
+            <div class="config-item">
+                <label>API Endpoint:</label>
+                <span id="api-endpoint">-</span>
+            </div>
+            <div class="config-item">
+                <label>Theme:</label>
+                <span id="theme">default</span>
+            </div>
+        </div>
+
+        <div class="info">
+            💡 This is a playground for testing iframe-web and widget packages.
+            Configure different environments using environment variables.
+        </div>
+
+        <div class="widgets">
+            <div class="widget-demo">
+                Widget components will be loaded here
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // 模拟环境变量配置
+        // 在实际部署时，可以通过构建脚本或服务器配置注入这些变量
+        const config = {
+            ENV_MODE: 'development',
+            API_ENDPOINT: window.location.hostname === 'localhost'
+                ? 'http://localhost:5000'
+                : 'https://api.example.com',
+            THEME: 'default'
+        };
+
+        // 更新配置显示
+        document.getElementById('env-mode').textContent = config.ENV_MODE;
+        document.getElementById('api-endpoint').textContent = config.API_ENDPOINT;
+        document.getElementById('theme').textContent = config.THEME;
+
+        // 这里可以动态加载 widget 或 iframe-web 组件
+        console.log('Playground initialized with config:', config);
+    </script>
+</body>
+</html>
