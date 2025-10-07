@@ -1,0 +1,52 @@
+{
+  "title": "我的音效板XDD",
+  "description": "自訂音效板範例哈哈哈",
+  "theme": {
+    "primary": "220 90% 56%",
+    "primaryForeground": "210 40% 98%",
+    "background": "0 0% 100%",
+    "foreground": "222.2 84% 4.9%",
+    "muted": "210 40% 96%",
+    "mutedForeground": "215.4 16.3% 46.9%",
+    "card": "0 0% 100%",
+    "cardForeground": "222.2 84% 4.9%",
+    "popover": "0 0% 100%",
+    "popoverForeground": "222.2 84% 4.9%",
+    "border": "214.3 31.8% 91.4%",
+    "input": "214.3 31.8% 91.4%",
+    "accent": "210 40% 96%",
+    "accentForeground": "222.2 84% 4.9%",
+    "destructive": "0 84.2% 60.2%",
+    "destructiveForeground": "210 40% 98%",
+    "ring": "221.2 83.2% 53.3%",
+    "radius": "0.5rem"
+  },
+  "groups": [
+    {
+      "group_name": "柴柴音效",
+      "group_description": "各種有趣的柴柴音效",
+      "voice_list": [
+        {
+          "name": "啵啵啵",
+          "path": "./mock/柴柴音效/啵啵啵.mp3"
+        },
+        {
+          "name": "馬卡巴卡",
+          "path": "./mock/柴柴音效/馬卡巴卡.mp3"
+        },
+        {
+          "name": "勞贖",
+          "path": "./mock/柴柴音效/勞贖.mp3"
+        },
+        {
+          "name": "起床囉甲賽賽",
+          "path": "./mock/柴柴音效/起床囉甲賽賽.mp3"
+        },
+        {
+          "name": "嘲諷柴犬",
+          "path": "./mock/柴柴音效/嘲諷柴犬.mp3"
+        }
+      ]
+    }
+  ]
+}

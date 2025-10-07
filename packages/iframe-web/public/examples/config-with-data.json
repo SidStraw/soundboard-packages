@@ -1,0 +1,26 @@
+{
+  "title": "內嵌數據音效板",
+  "description": "直接在配置中提供音效數據",
+  "theme": {
+    "primary": "142 76% 36%",
+    "primaryForeground": "355.7 100% 97.3%"
+  },
+  "groups": [
+    {
+      "group_name": "範例音效",
+      "group_description": "一些範例音效",
+      "voice_list": [
+        {
+          "name": "啵啵啵",
+          "path": "/mock/柴柴音效/啵啵啵.mp3",
+          "description": "可愛的啵啵聲"
+        },
+        {
+          "name": "馬卡巴卡",
+          "path": "/mock/柴柴音效/馬卡巴卡.mp3",
+          "description": "有趣的音效"
+        }
+      ]
+    }
+  ]
+}
