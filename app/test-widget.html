@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Test - Sid Soundboard</title>
+    <!-- Polyfill for process -->
+    <script>
+        window.process = { env: { NODE_ENV: 'production' } };
+    </script>
+
+    <!-- Import map for React ESM -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom": "https://esm.sh/react-dom@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime"
+      }
+    }
+    </script>
+
+    <!-- Widget CSS -->
+    <link rel="stylesheet" href="../packages/widget/dist/widget.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .test-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .control-panel {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .control-panel h2 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button.danger {
+            background: #ef4444;
+        }
+
+        button.danger:hover {
+            background: #dc2626;
+        }
+
+        .info {
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            border-radius: 4px;
+            color: #1976d2;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .status {
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎵 Widget 测试页面</h1>
+        <p class="subtitle">测试悬浮窗 Widget 功能</p>
+
+        <div class="control-panel">
+            <h2>Widget 控制</h2>
+
+            <div class="button-group">
+                <button onclick="widget.open()">打开面板</button>
+                <button onclick="widget.close()">关闭面板</button>
+                <button onclick="widget.toggle()">切换显示</button>
+                <button class="danger" onclick="destroyWidget()">销毁 Widget</button>
+            </div>
+
+            <div class="button-group">
+                <button onclick="changeTheme('default')">默认主题</button>
+                <button onclick="changeTheme('green')">绿色主题</button>
+                <button onclick="changeTheme('purple')">紫色主题</button>
+                <button onclick="changeTheme('dark')">暗色主题</button>
+            </div>
+
+            <div class="status" id="status">
+                Widget 已初始化 - 位置: bottom-right
+            </div>
+        </div>
+
+        <div class="info">
+            💡 悬浮按钮已创建在页面右下角，点击可以打开音效板面板。<br>
+            你可以拖拽按钮到任意位置，面板会根据 Floating UI 自动定位。
+        </div>
+    </div>
+
+    <script type="module">
+        import { createSoundboardWidget } from '../packages/widget/dist/widget.es.js';
+
+        // 创建 widget 实例
+        window.widget = createSoundboardWidget({
+            position: 'bottom-right',
+            iframeUrl: 'http://localhost:5173/index.html',
+            soundboardConfig: {
+                title: 'Widget 测试音效板',
+                theme: {
+                    primary: '221.2 83.2% 53.3%',
+                },
+            },
+        });
+
+        // 主题配置
+        const themes = {
+            default: {
+                title: '默认蓝色主题',
+                theme: { primary: '221.2 83.2% 53.3%' }
+            },
+            green: {
+                title: '绿色主题音效板',
+                theme: { primary: '142 76% 36%' }
+            },
+            purple: {
+                title: '紫色主题音效板',
+                theme: { primary: '262 83% 58%' }
+            },
+            dark: {
+                title: '暗色主题音效板',
+                theme: {
+                    primary: '217.2 91.2% 59.8%',
+                    background: '222.2 84% 4.9%',
+                    foreground: '210 40% 98%',
+                }
+            },
+        };
+
+        // 切换主题
+        window.changeTheme = function(themeName) {
+            const config = themes[themeName];
+            if (config) {
+                widget.updateConfig(config);
+                updateStatus(`主题已更新: ${config.title}`);
+            }
+        };
+
+        // 销毁 widget
+        window.destroyWidget = function() {
+            if (confirm('确定要销毁 Widget 吗？')) {
+                widget.destroy();
+                updateStatus('Widget 已销毁');
+            }
+        };
+
+        // 更新状态
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+
+        console.log('Widget initialized:', window.widget);
+    </script>
+</body>
+</html>
