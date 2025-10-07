@@ -183,6 +183,128 @@
         <iframe id="soundboard-iframe" src="http://localhost:5173/index.html"></iframe>
     </div>
 
-    <script type="module" src="./config.js"></script>
+    <!-- 配置数据 -->
+    <script src="./config.js"></script>
+
+    <!-- 应用逻辑 -->
+    <script>
+        // 从环境变量或 URL 参数获取配置
+        function getEnvVar(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlValue = urlParams.get(name.toLowerCase().replace('soundboard_', ''));
+            if (urlValue) return urlValue;
+
+            if (window.__ENV__ && window.__ENV__[name]) {
+                return window.__ENV__[name];
+            }
+
+            return null;
+        }
+
+        // 获取环境配置
+        const ENV = {
+            TITLE: getEnvVar('SOUNDBOARD_TITLE') || window.APP_CONFIG.defaults.title,
+            PRIMARY_COLOR: getEnvVar('SOUNDBOARD_PRIMARY') || window.APP_CONFIG.defaults.primaryColor,
+            CONFIG_URL: getEnvVar('SOUNDBOARD_CONFIG_URL') || window.APP_CONFIG.defaults.configUrl,
+            THEME_PRESET: getEnvVar('SOUNDBOARD_THEME') || window.APP_CONFIG.defaults.themePreset
+        };
+
+        // 发送配置到 iframe
+        function sendConfigToIframe(config) {
+            const iframe = document.getElementById('soundboard-iframe');
+
+            if (!iframe || !iframe.contentWindow) {
+                console.error('Iframe not ready');
+                return;
+            }
+
+            if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
+                iframe.contentWindow.postMessage({
+                    type: 'SID_SOUNDBOARD_UPDATE_CONFIG',
+                    config: config
+                }, '*');
+                console.log('Config sent to iframe:', config);
+            } else {
+                iframe.addEventListener('load', () => {
+                    iframe.contentWindow.postMessage({
+                        type: 'SID_SOUNDBOARD_UPDATE_CONFIG',
+                        config: config
+                    }, '*');
+                    console.log('Config sent to iframe:', config);
+                });
+            }
+        }
+
+        // 从表单读取配置并更新
+        window.updateConfig = function() {
+            const title = document.getElementById('title-input').value;
+            const primary = document.getElementById('primary-input').value;
+            const configUrl = document.getElementById('config-url-input').value;
+
+            const config = {
+                title: title || window.APP_CONFIG.defaults.title,
+                theme: {
+                    primary: primary || window.APP_CONFIG.defaults.primaryColor
+                }
+            };
+
+            if (configUrl) {
+                config.configUrl = configUrl;
+            }
+
+            sendConfigToIframe(config);
+        };
+
+        // 加载预设配置
+        window.loadPreset = function(presetName) {
+            const preset = window.APP_CONFIG.themes[presetName];
+
+            if (!preset) {
+                console.error('Unknown preset:', presetName);
+                return;
+            }
+
+            document.getElementById('title-input').value = preset.title;
+            document.getElementById('primary-input').value = preset.theme.primary;
+
+            sendConfigToIframe(preset);
+        };
+
+        // 初始化
+        function init() {
+            console.log('Initializing with environment:', ENV);
+
+            if (ENV.THEME_PRESET && window.APP_CONFIG.themes[ENV.THEME_PRESET]) {
+                loadPreset(ENV.THEME_PRESET);
+            } else {
+                const config = {
+                    title: ENV.TITLE,
+                    theme: {
+                        primary: ENV.PRIMARY_COLOR
+                    }
+                };
+
+                if (ENV.CONFIG_URL) {
+                    config.configUrl = ENV.CONFIG_URL;
+                }
+
+                document.getElementById('title-input').value = ENV.TITLE;
+                document.getElementById('primary-input').value = ENV.PRIMARY_COLOR;
+                if (ENV.CONFIG_URL) {
+                    document.getElementById('config-url-input').value = ENV.CONFIG_URL;
+                }
+
+                setTimeout(() => {
+                    sendConfigToIframe(config);
+                }, 1000);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
 </body>
 </html>
